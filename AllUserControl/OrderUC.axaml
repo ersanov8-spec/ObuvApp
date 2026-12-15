@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:entities="using:av.Entities"
+             xmlns:vm="using:av.AllUserControl"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="av.AllUserControl.OrderUC"
+             x:DataType="vm:OrderUC" Loaded="Control_OnLoaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ListBox Name="OrderListBox" Grid.Row="1" ItemsSource="{Binding OrderList}"
+                 SelectionChanged="OrderListBox_OnSelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="entities:Order">
+                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10" Margin="5">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Vertical">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Заказ №" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding OrderId}" FontWeight="Bold" FontSize="18"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Дата заказа: "/>
+                                    <TextBlock Text="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy}}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Клиент: "/>
+                                    <TextBlock Text="{Binding User.LastName}"/>
+                                    <TextBlock Text=" "/>
+                                    <TextBlock Text="{Binding User.FisrtName}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Позиций: "/>
+                                    <TextBlock Text="{Binding Orderitem.Count}"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <TextBlock FontSize="22" FontWeight="Bold" Foreground="#E91E63">
+                                    <Run Text="{Binding TotalSum, StringFormat={}{0:F2}}"/>
+                                    <Run Text=" руб."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Margin="5" Name="ButtonPanel" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Name="AddButton" Click="AddButton_OnClick" Content="Добавить" Margin="0,0,10,0"/>
+            <Button Name="EditButton" Click="EditButton_OnClick" Content="Изменить" Margin="0,0,10,0"/>
+            <Button Name="DeleteButton" Click="DeleteButton_OnClick" Content="Удалить" Margin="0,0,10,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

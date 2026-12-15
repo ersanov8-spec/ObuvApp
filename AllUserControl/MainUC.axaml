@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:entities="using:av.Entities"
+             xmlns:vm="using:av.AllUserControl"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="av.AllUserControl.MainUC"
+             x:DataType="vm:MainUC" Loaded="Control_OnLoaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Name="SearchPanel" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Name="SearchTextBox" Watermark="Поиск..." TextChanged="SearchTextBox_TextChanged"/>
+            <ComboBox Grid.Column="1" Name="SortComboBox" SelectionChanged="SortComboBox_OnSelectionChanged">
+                <ComboBoxItem Content="Без сортировки"/>
+                <ComboBoxItem Content="По возрастанию (склад)"/>
+                <ComboBoxItem Content="По убыванию (склад)"/>
+                <ComboBoxItem Content="По возрастанию (цена)"/>
+                <ComboBoxItem Content="По убыванию (цена)"/>
+            </ComboBox>
+            <ComboBox Grid.Column="2" Name="ManufacturerFilterComboBox"
+                      SelectionChanged="ManufacturerFilterComboBox_OnSelectionChanged">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="entities:Manufacturer">
+                        <TextBlock Text="{Binding ManufacturerName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+
+        <ListBox Name="ProductListBox" Grid.Row="1" ItemsSource="{Binding ProductList}"
+                 SelectionChanged="ProductListBox_OnSelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Background="{Binding Background}">
+                        <Image Width="100" Height="100" Source="{Binding ImagePath}"/>
+                        <StackPanel Orientation="Vertical">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Category.CategoryName}" FontWeight="Bold"/>
+                                <TextBlock FontWeight="Bold">|</TextBlock>
+                                <TextBlock Text="{Binding ProductName}" FontWeight="Bold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock>Описание товара:</TextBlock>
+                                <TextBlock Text="{Binding Description}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock>Производитель:</TextBlock>
+                                <TextBlock Text="{Binding Manufacturer.ManufacturerName}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock>Цена:</TextBlock>
+                                <TextBlock>
+                                    <Run Text="{Binding Price}" Foreground="Red"/>
+                                    <Run Text=" руб."/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock>Количество на складе:</TextBlock>
+                                <TextBlock Text="{Binding CountInStock}"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock FontSize="22" Text="{Binding Discount}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Margin="5" Name="ButtonPanel" Grid.Row="2" Orientation="Horizontal">
+            <Button Name="AddButton" Click="AddButton_OnClick">Добавить</Button>
+            <Button Name="EditButton" Click="EditButton_OnClick">Изменить</Button>
+            <Button Name="DeleteButton" Click="DeleteButton_OnClick">Удалить</Button>
+            <Button Name="OrderButton" Click="OrderButton_OnClick">Заказы</Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

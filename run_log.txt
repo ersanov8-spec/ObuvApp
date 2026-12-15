@@ -1,0 +1,15 @@
+Unhandled exception. System.IO.FileNotFoundException: The resource /import/Icon.png could not be found.
+   at Avalonia.Platform.StandardAssetLoader.OpenAndGetAssembly(Uri uri, Uri baseUri)
+   at Avalonia.Platform.StandardAssetLoader.Open(Uri uri, Uri baseUri)
+   at Avalonia.Markup.Xaml.Converters.BitmapTypeConverter.ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, Object value)
+   at av.AllUserControl.AuthUC.!XamlIlPopulate(IServiceProvider, AuthUC) in C:\Users\─хью¤ъчрьхэ\Desktop\ISIP-242\ersan242\ObuvApp\av\AllUserControl/AuthUC.axaml:line 9
+   at av.AllUserControl.AuthUC.!XamlIlPopulateTrampoline(AuthUC)
+   at av.AllUserControl.AuthUC.InitializeComponent(Boolean loadXaml) in C:\Users\─хью¤ъчрьхэ\Desktop\ISIP-242\ersan242\ObuvApp\av\obj\Debug\net9.0\Avalonia.Generators\Avalonia.Generators.NameGenerator.AvaloniaNameSourceGenerator\av.AllUserControl.AuthUC.g.cs:line 29
+   at av.AllUserControl.AuthUC..ctor() in C:\Users\─хью¤ъчрьхэ\Desktop\ISIP-242\ersan242\ObuvApp\av\AllUserControl\AuthUC.axaml.cs:line 13
+   at av.Views.MainWindow..ctor() in C:\Users\─хью¤ъчрьхэ\Desktop\ISIP-242\ersan242\ObuvApp\av\Views\MainWindow.axaml.cs:line 17
+   at av.App.OnFrameworkInitializationCompleted() in C:\Users\─хью¤ъчрьхэ\Desktop\ISIP-242\ersan242\ObuvApp\av\App.axaml.cs:line 19
+   at Avalonia.AppBuilder.SetupUnsafe()
+   at Avalonia.AppBuilder.Setup()
+   at Avalonia.AppBuilder.SetupWithLifetime(IApplicationLifetime lifetime)
+   at Avalonia.ClassicDesktopStyleApplicationLifetimeExtensions.StartWithClassicDesktopLifetime(AppBuilder builder, String[] args, Action`1 lifetimeBuilder)
+   at av.Program.Main(String[] args) in C:\Users\─хью¤ъчрьхэ\Desktop\ISIP-242\ersan242\ObuvApp\av\Program.cs:line 9

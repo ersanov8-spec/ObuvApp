@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:av.AllUserControl"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="av.AllUserControl.EditAddProductUC"
+             x:DataType="vm:EditAddProductUC">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Vertical" Spacing="8">
+            <Image Name="ProductImage" Width="120" Height="120" Source="{Binding _product.ImagePath}"/>
+            <StackPanel Orientation="Horizontal">
+                <Button Click="LoadImageButton_OnClick">Загрузить изображение</Button>
+                <Button Content="Удалить изображение" Click="DeleteImageButton_OnClick" Foreground="Red" Name="DeleteImageButton"/>
+            </StackPanel>
+            <TextBlock><Run Text="Артикул (ID)" Foreground="Gray"/><Run Text="{Binding _product.ProductId}" Foreground="Gray"/></TextBlock>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Наименование</TextBlock><TextBox Name="NameTextBox" Width="300" Text="{Binding _product.ProductName}"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Цена</TextBlock><TextBox Name="PriceTextBox" Width="300" Text="{Binding _product.Price}"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Производитель</TextBlock><ComboBox Name="ManufacturerComboBox" Width="300" DisplayMemberBinding="{Binding ManufacturerName}" ItemsSource="{Binding manufacturers}" SelectedItem="{Binding _product.Manufacturer}"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Категория</TextBlock><ComboBox Name="CategoryComboBox" Width="300" DisplayMemberBinding="{Binding CategoryName}" ItemsSource="{Binding categories}" SelectedItem="{Binding _product.Category}"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Подкатегория</TextBlock><ComboBox Name="SubcategoryComboBox" Width="300" DisplayMemberBinding="{Binding SubcategoryName}" ItemsSource="{Binding subcategories}" SelectedItem="{Binding _product.Subcategory}"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Состав</TextBlock><TextBox Name="CompositionTextBox" Width="300" Text="{Binding _product.Composition}"/></StackPanel>
+            <StackPanel Orientation="Horizontal"><TextBlock Width="150">Описание</TextBlock><TextBox Name="DescriptionTextBox" Width="300" Text="{Binding _product.Description}"/></StackPanel>
+            <Button Name="OkButton" Click="OkButton_OnClick" Content="Сохранить" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
